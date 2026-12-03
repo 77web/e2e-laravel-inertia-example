@@ -2,6 +2,8 @@ import type { E2EConfig } from 'e2e';
 import { web } from '@e2e-dev/web';
 
 export default {
+  // Kept apart from Laravel's PHPUnit tests under tests/.
+  tests: 'tests-e2e/**/*.e2e.ts',
   targets: [{
     engine: web(),
     app: {

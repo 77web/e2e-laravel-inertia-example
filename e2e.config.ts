@@ -5,9 +5,15 @@ export default {
   targets: [{
     engine: web(),
     app: {
-      url: process.env.APP_URL ?? 'http://localhost:3000',
-      // Or let the runner start the dev server:
-      // command: { executable: 'npm', args: ['run', 'dev'] },
+      // The runner picks a free port and starts Laravel on it.
+      // Frontend assets come from `npm run build` (public/build).
+      url: 'http://127.0.0.1:0',
+      command: {
+        executable: 'php',
+        args: ['artisan', 'serve', '--host=127.0.0.1', '--port={port}', '--no-reload'],
+        inheritEnv: ['ASDF_*'],
+        log: '.e2e/logs/app.log',
+      },
     },
   }],
 } satisfies E2EConfig;

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Greeter\GreeterResolver;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -20,15 +21,16 @@ class GreetingController extends Controller
     }
 
     /**
-     * Validate the name and redirect back with "hello {name}".
+     * Validate the name and redirect back with greeting.
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, GreeterResolver $greeterResolver): RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
         ]);
+        $greeter = $greeterResolver->resolve(now('Asia/Tokyo'));
 
         return redirect()->route('greeting.show')
-            ->with('greeting', "hello {$validated['name']}");
+            ->with('greeting', $greeter->greet($validated['name']));
     }
 }

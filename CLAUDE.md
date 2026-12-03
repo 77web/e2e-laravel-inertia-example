@@ -45,3 +45,5 @@ php artisan boost:install
 
 Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
 </laravel-boost-guidelines>
+
+End-to-end tests use e2e; read .claude/skills/e2e/SKILL.md before writing or running one.

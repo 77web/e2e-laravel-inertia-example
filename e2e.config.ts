@@ -1,5 +1,6 @@
 import type { E2EConfig } from 'e2e';
 import { web } from '@e2e-dev/web';
+import { anthropic } from '@ai-sdk/anthropic';
 
 export default {
   // Kept apart from Laravel's PHPUnit tests under tests/.
@@ -18,4 +19,8 @@ export default {
       },
     },
   }],
+  agents: {
+    // @ai-sdk/anthropic reads ANTHROPIC_API_KEY from the environment.
+    default: { model: anthropic('claude-sonnet-5-5') },
+  },
 } satisfies E2EConfig;
